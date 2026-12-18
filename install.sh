@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pasang dashboard KIT ASLI Royan Labs di mesin lokal (PC Linux / VPS).
-# Bukan versi karangan: dashboard-nya persis dari kit Lembur.id v0.29.0 (repo backup beku),
+# Bukan versi karangan: dashboard-nya persis dari kit kantor v0.29.0 (repo backup beku),
 # datanya persis konfigurasi kantor Royan Labs (repo Kantor-KIT).
 # Tidak butuh Tailscale, tidak butuh login Claude, tidak mengubah sistem (tanpa sudo).
 set -euo pipefail
