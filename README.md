@@ -19,5 +19,7 @@ bawaan kit, lalu menyalakannya di http://127.0.0.1:7691.
 
 ## Lisensi
 
-Lihat berkas LICENSE. Kit berlisensi pemakaian internal pemilik sendiri;
-jangan dijual atau disebar ulang.
+Lisensi kit disimpan dan dipegang oleh owner (tidak dipublikasikan di repo ini).
+Pemasangan hanya untuk pemilik lisensi yang sah yang memiliki akses ke repo
+private kit; kit berlisensi pemakaian internal pemilik sendiri, jangan dijual
+atau disebar ulang.
