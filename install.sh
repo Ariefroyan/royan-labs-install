@@ -18,6 +18,21 @@ done
 echo "Node: $(node --version) · Git: $(git --version | awk '{print $3}') · gh: $(gh --version | head -1 | awk '{print $3}')"
 gh auth status >/dev/null 2>&1 || gagal "GitHub CLI belum login. Jalankan: gh auth login   (pilih GitHub.com, HTTPS, login lewat browser), lalu jalankan lagi skrip ini."
 
+
+# Gerbang lisensi Royan Labs: kode lisensi dipegang owner, yang tersimpan di
+# skrip ini hanya sidik jari SHA256-nya.
+SIDIK_LISENSI="01d7777b3cdfc937d7a6263a8b72526b18a9dd0288ba181c693b0985654722b9"
+if [ -t 0 ]; then
+  printf 'Masukkan kode lisensi Royan Labs: '
+  read -r KODE_LISENSI
+else
+  KODE_LISENSI="${ROYAN_LICENSE:-}"
+  [ -n "$KODE_LISENSI" ] || { printf 'Masukkan kode lisensi Royan Labs: ' > /dev/tty; read -r KODE_LISENSI < /dev/tty; }
+fi
+KODE_LISENSI="$(printf '%s' "$KODE_LISENSI" | tr '[:lower:]' '[:upper:]' | tr -d '[:space:]')"
+[ "$(printf '%s' "$KODE_LISENSI" | sha256sum | awk '{print $1}')" = "$SIDIK_LISENSI" ] || gagal "Kode lisensi salah. Pemasangan berhenti."
+echo "✅ Lisensi Royan Labs diterima."
+
 mkdir -p "$DIR/unduhan"
 cd "$DIR"
 
